@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FormFill Notes</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="3" width="18" height="18" rx="3" fill="#6366f1"/>
+          <path d="M7 8h10M7 12h10M7 16h6" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="logo-text">FormFill Notes</span>
+      </div>
+      <button class="btn-add" id="btnShowAdd" title="Add new field">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        Add Field
+      </button>
+    </header>
+
+    <!-- Autofill Bar -->
+    <div class="autofill-bar">
+      <button class="btn-autofill" id="btnAutofill">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Autofill Page
+      </button>
+      <div class="autofill-result" id="autofillResult" style="display:none;"></div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none">
+        <circle cx="11" cy="11" r="7" stroke="#94a3b8" stroke-width="2"/>
+        <path d="M16.5 16.5l3.5 3.5" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search fields…" />
+    </div>
+
+    <!-- Add / Edit Form Panel -->
+    <div class="form-panel" id="formPanel" style="display:none;">
+      <div class="form-panel-header">
+        <span id="formPanelTitle">Add New Field</span>
+        <button class="btn-icon" id="btnCloseForm" title="Close">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="form-body">
+        <div class="form-group">
+          <label for="fieldName">Field Name</label>
+          <input type="text" id="fieldName" placeholder="e.g. Full Name, Email, Phone…" />
+        </div>
+        <div class="form-group">
+          <label for="fieldValue">Value</label>
+          <textarea id="fieldValue" rows="3" placeholder="e.g. John Doe, john@example.com…"></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn-secondary" id="btnCancelForm">Cancel</button>
+          <button class="btn-primary" id="btnSaveField">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Save
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fields List -->
+    <div class="fields-container" id="fieldsContainer">
+      <div class="empty-state" id="emptyState">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="16" height="16" rx="2" stroke="#cbd5e1" stroke-width="1.5"/>
+          <path d="M8 9h8M8 13h5" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <p>No fields yet.</p>
+        <span>Click <strong>+ Add Field</strong> to get started.</span>
+      </div>
+      <ul class="fields-list" id="fieldsList"></ul>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
